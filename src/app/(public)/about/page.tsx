@@ -26,7 +26,7 @@ export default function AboutPage() {
     <main className="container max-w-4xl py-12 md:py-20 mx-auto">
       <section className="flex flex-col items-center text-center">
         <Image
-          src="https://res.cloudinary.com/sbdqokpg/image/upload/v1786098629/binayekprofile.heic" 
+          src="/profile.webp"
           alt="Binayek"
           width={128}
           height={128}

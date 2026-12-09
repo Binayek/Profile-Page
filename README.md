@@ -188,10 +188,3 @@ PATCH /api/v1/projects/[id]: Update a project (Protected).
 
 DELETE /api/v1/projects/[id]: Delete a project (Protected).
 
-## 👤 Author
-
-# Jeevan KC
-
-GitHub: [JeevanKC-Github](https://github.com/jeevankc17)
-
-LinkedIn: [Jeevan KC](https://www.linkedin.com/in/jeevankc17)
