@@ -17,6 +17,7 @@ import {
   Code2,
   Briefcase,
   BookOpen,
+  Instagram,
 } from "lucide-react";
 
 // Featured projects preview
@@ -86,13 +87,29 @@ export default async function HomePage() {
           <div className="flex gap-4 mt-6">
             <Button variant="ghost" size="icon" asChild>
               <Link
-                href="https://www.linkedin.com/in/jeevankc17/"
+                href="https://www.linkedin.com/in/binayek-banstola-675792455"
                 target="_blank"
               >
                 <Linkedin className="h-5 w-5" />
               </Link>
             </Button>
-            <a href="mailto:jkc5186@gmail.com" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+            <Button variant="ghost" size="icon" asChild>
+              <Link
+                href="https://github.com/Binayek"
+                target="_blank"
+              >
+                <Github className="h-5 w-5" />
+              </Link>
+            </Button>
+            <Button variant="ghost" size="icon" asChild>
+              <Link
+                href="https://www.instagram.com/binayek_banstola"
+                target="_blank"
+              >
+                <Instagram className="h-5 w-5" />
+              </Link>
+            </Button>
+            <a href="mailto:binayekbanstola20o5@gmail.com" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
                 <Mail className="h-5 w-5" />
               </a>
           </div>
