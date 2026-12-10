@@ -83,6 +83,9 @@ export default async function HomePage() {
             <Button asChild variant="outline" size="lg">
               <Link href="/about">About Me</Link>
             </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link href="/cv">View CV</Link>
+            </Button>
           </div>
           <div className="flex gap-4 mt-6">
             <Button variant="ghost" size="icon" asChild>

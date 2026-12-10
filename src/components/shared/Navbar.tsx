@@ -12,6 +12,7 @@ const navLinks = [
   { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },
   { href: '/blogs', label: 'Blogs' },
+  { href: '/cv', label: 'CV' },
 ];
 
 export default function Navbar() {

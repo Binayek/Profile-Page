@@ -183,3 +183,52 @@ pre code > span::before {
     font-size: 1.25rem !important;
   }
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body:has(.cv-page) {
+    background: white !important;
+  }
+
+  body:has(.cv-page) .public-site {
+    width: 100% !important;
+    min-height: 0 !important;
+    background: white !important;
+    color: #0f172a !important;
+  }
+
+  body:has(.cv-page) .public-site > header,
+  body:has(.cv-page) .public-site > footer,
+  .cv-actions {
+    display: none !important;
+  }
+
+  .cv-page {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cv-sheet {
+    max-width: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: white !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+  }
+
+  .cv-section {
+    break-inside: avoid;
+  }
+
+  .cv-sheet a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
