@@ -52,20 +52,24 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
 
   return {
-    title: `${blog.title} | Your Blog`,
+    title: blog.title,
     description,
+    alternates: {
+      canonical: `/blogs/${blog.id}`,
+    },
     openGraph: {
       title: blog.title,
       description,
-      images: blog.thumbnail ? [blog.thumbnail] : [],
+      url: `/blogs/${blog.id}`,
+      images: [blog.thumbnail || '/opengraph-image'],
       type: "article",
       publishedTime: blog.createdAt,
     },
     twitter: {
-      card: blog.thumbnail ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: blog.title,
       description,
-      images: blog.thumbnail ? [blog.thumbnail] : [],
+      images: [blog.thumbnail || '/opengraph-image'],
     },
   };
 }

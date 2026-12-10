@@ -2,11 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'Blog',
-  description: 'Read articles and thoughts on web development.',
-};
+import Pagination from '@/components/shared/Pagination';
+import { getPageNumber, ITEMS_PER_PAGE } from '@/lib/utils/pagination';
 
 interface Blog {
   id: string;
@@ -30,8 +27,47 @@ async function getBlogs(): Promise<Blog[]> {
   }
 }
 
-export default async function BlogsPage() {
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string | string[] }>;
+}): Promise<Metadata> {
+  const { page } = await searchParams;
+  const currentPage = getPageNumber(page, Number.MAX_SAFE_INTEGER);
+  const title = currentPage > 1 ? `Blog — Page ${currentPage}` : 'Blog';
+  const description =
+    "Read articles and thoughts on technology by Binayek Banstola.";
+  const canonical = currentPage > 1 ? `/blogs?page=${currentPage}` : '/blogs';
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical,
+    },
+    openGraph: {
+      title: `${title} | Binayek Banstola`,
+      description,
+      url: canonical,
+      type: 'website',
+      images: ['/opengraph-image'],
+    },
+  };
+}
+
+export default async function BlogsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string | string[] }>;
+}) {
   const blogs = await getBlogs();
+  const { page: requestedPage } = await searchParams;
+  const totalPages = Math.ceil(blogs.length / ITEMS_PER_PAGE);
+  const currentPage = getPageNumber(requestedPage, totalPages);
+  const pageBlogs = blogs.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE,
+  );
 
   return (
     <main className="container py-12 md:py-20 mx-auto">
@@ -43,8 +79,8 @@ export default async function BlogsPage() {
       </section>
 
       <section className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {blogs && blogs.length > 0 ? (
-          blogs.map((blog) => (
+        {pageBlogs.length > 0 ? (
+          pageBlogs.map((blog) => (
             <Link href={`/blogs/${blog.id}`} key={blog.id}>
               <Card className="h-full transition-transform hover:scale-105 flex flex-col">
                 {blog.thumbnail && (
@@ -81,6 +117,11 @@ export default async function BlogsPage() {
           </p>
         )}
       </section>
+      <Pagination
+        basePath="/blogs"
+        currentPage={currentPage}
+        totalPages={totalPages}
+      />
     </main>
   );
 }

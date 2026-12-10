@@ -72,7 +72,7 @@ export default async function HomePage() {
             </span>
           </h1>
           <p className="max-w-[700px] text-lg text-muted-foreground sm:text-xl">
-            Just a curious guy.
+            Learning  · Building  ·  Unlearning  · Relearning
           </p>
           <div className="flex flex-wrap gap-4 mt-4">
             <Button asChild size="lg">

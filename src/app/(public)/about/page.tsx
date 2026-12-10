@@ -1,6 +1,24 @@
 import Image from 'next/image';
+import type { Metadata } from 'next';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Learn about Binayek Banstola, a computer engineering student from Nepal interested in software development and technology.',
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    title: 'About Binayek Banstola',
+    description:
+      'Learn about Binayek Banstola, a computer engineering student from Nepal interested in software development and technology.',
+    url: '/about',
+    type: 'profile',
+    images: ['/opengraph-image'],
+  },
+};
 
 const skills = [
   'Computer Engineering', 'Full-Stack Development', 'Backend Development', 'Frontend Development',

@@ -87,6 +87,9 @@ AUTH_SECRET="your-super-secret-key-for-next-auth"
 
 # Base URL for local development
 NEXT_PUBLIC_API_BASE_URL="http://localhost:3000"
+
+# Public website URL used for canonical links and social metadata
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 ```
 
 ### 4. Database Setup
@@ -149,6 +152,7 @@ Environment Variables for Production
 ```bash
 DATABASE_URL="your-production-database-url"
 AUTH_SECRET="your-production-secret"
+NEXT_PUBLIC_SITE_URL="https://your-live-domain.com"
 NEXT_PUBLIC_API_BASE_URL="[https://your-live-domain.com](https://your-live-domain.com)"
 ```
 

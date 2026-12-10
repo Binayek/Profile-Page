@@ -43,10 +43,21 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: project.title,
     description: project.description.substring(0, 160),
+    alternates: {
+      canonical: `/projects/${project.id}`,
+    },
     openGraph: {
       title: project.title,
       description: project.description.substring(0, 160),
-      images: project.thumbnail ? [project.thumbnail] : [],
+      url: `/projects/${project.id}`,
+      type: 'website',
+      images: [project.thumbnail || '/opengraph-image'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: project.title,
+      description: project.description.substring(0, 160),
+      images: [project.thumbnail || '/opengraph-image'],
     },
   };
 }

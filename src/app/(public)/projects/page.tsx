@@ -4,6 +4,38 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { ExternalLink, Github } from 'lucide-react';
+import type { Metadata } from 'next';
+import Pagination from '@/components/shared/Pagination';
+import { getPageNumber, ITEMS_PER_PAGE } from '@/lib/utils/pagination';
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string | string[] }>;
+}): Promise<Metadata> {
+  const { page } = await searchParams;
+  const currentPage = getPageNumber(page, Number.MAX_SAFE_INTEGER);
+  const title = currentPage > 1 ? `Projects — Page ${currentPage}` : 'Projects';
+  const description =
+    "Explore Binayek Banstola's software development projects and the technologies behind them.";
+  const canonical =
+    currentPage > 1 ? `/projects?page=${currentPage}` : '/projects';
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical,
+    },
+    openGraph: {
+      title: `${title} | Binayek Banstola`,
+      description,
+      url: canonical,
+      type: 'website',
+      images: ['/opengraph-image'],
+    },
+  };
+}
 
 interface Project {
   id: string;
@@ -32,8 +64,19 @@ async function getProjects(): Promise<Project[]> {
   }
 }
 
-export default async function ProjectsPage() {
+export default async function ProjectsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string | string[] }>;
+}) {
   const projects = await getProjects();
+  const { page: requestedPage } = await searchParams;
+  const totalPages = Math.ceil(projects.length / ITEMS_PER_PAGE);
+  const currentPage = getPageNumber(requestedPage, totalPages);
+  const pageProjects = projects.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE,
+  );
 
   return (
     <main className="container py-12 md:py-20 mx-auto">
@@ -45,8 +88,8 @@ export default async function ProjectsPage() {
       </section>
 
       <section className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 justify-center max-w-6xl mx-auto">
-        {projects && projects.length > 0 ? (
-          projects.map((project, index) => {
+        {pageProjects.length > 0 ? (
+          pageProjects.map((project, index) => {
             // Parse features and technologies safely
             let techList: string[] = [];
             
@@ -128,6 +171,11 @@ export default async function ProjectsPage() {
           </p>
         )}
       </section>
+      <Pagination
+        basePath="/projects"
+        currentPage={currentPage}
+        totalPages={totalPages}
+      />
     </main>
   );
 }

@@ -7,11 +7,17 @@ import { Toaster } from '@/components/ui/sonner';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
+  ),
   title: {
     default: "Binayek Banstola",
     template: `%s | Binayek Banstola`,
   },
   description: 'A personal portfolio website showcasing projects and skills by Binayek Banstola, a computer engineering student from Nepal.',
+  alternates: {
+    canonical: '/',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico' },
@@ -24,7 +30,14 @@ export const metadata: Metadata = {
     description: 'A personal portfolio website showcasing projects and skills by Binayek Banstola, a computer engineering student from Nepal.',
     type: 'website',
     locale: 'en_US',
-    url: '',
+    siteName: 'Binayek Banstola',
+    url: '/',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Binayek Banstola's Portfolio",
+    description: 'A personal portfolio website showcasing projects and skills by Binayek Banstola, a computer engineering student from Nepal.',
+    images: ['/opengraph-image'],
   },
 };
 
