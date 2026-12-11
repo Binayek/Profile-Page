@@ -6,6 +6,8 @@ import AuthProvider from '@/components/providers/AuthProvider';
 import { Toaster } from '@/components/ui/sonner';
 import { cn } from '@/lib/utils';
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from '@vercel/speed-insights/next';
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -60,8 +62,9 @@ export default function RootLayout({
         <AuthProvider>
           <Toaster richColors />
           {children}
-          <Analytics />
         </AuthProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
