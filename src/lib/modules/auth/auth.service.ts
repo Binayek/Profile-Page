@@ -9,6 +9,7 @@ export const AuthService = {
     const user = await prisma.user.findUnique({ where: { email } });
 
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+      console.log("user doesn't exist or password is incorrect");
       return null; 
     }
 
