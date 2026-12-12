@@ -6,9 +6,7 @@ import { z } from 'zod';
 
 export const AuthService = {
   verifyUser: async (email: string, password: string) => {
-    console.log("check 1");
     const user = await prisma.user.findUnique({ where: { email } });
-    console.log("check 2");
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       return null; 
     }
