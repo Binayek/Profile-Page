@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ZodError } from 'zod';
 
-// কন্ট্রোলার ফাংশনের জন্য একটি টাইপ ডিফাইন করা
 type ControllerFunction = (request: NextRequest, params: any) => Promise<any>;
 
 

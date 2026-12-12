@@ -104,6 +104,19 @@ pnpm exec prisma migrate dev
 pnpm exec prisma db seed
 ```
 
+### Supabase Row-Level Security
+
+The migration enables RLS on `User`, `Blog`, and `Project`. Supabase's `anon`
+and `authenticated` roles can read blogs and projects, but have no direct table
+write policies. `User` has no Data API policies. The Next.js app continues to
+use NextAuth and Prisma for admin operations.
+
+These policies protect access through Supabase's Data API; they do not
+authenticate NextAuth sessions. A Prisma connection using a table-owner or
+`BYPASSRLS` database role can bypass RLS, so keep `DATABASE_URL` server-only and
+continue enforcing authorization in the Next.js server routes. Use
+`pnpm exec prisma migrate deploy` to apply committed migrations in production.
+
 ### 5. Run Development Server
 ```bash
 pnpm run dev

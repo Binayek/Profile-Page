@@ -4,6 +4,7 @@ import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -11,6 +12,7 @@ import { Label } from '@/components/ui/label';
 export default function LoginForm() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -58,7 +60,7 @@ export default function LoginForm() {
       
       router.push('/dashboard');
       router.refresh();
-    } catch (error) {
+    } catch {
       toast.error('Network Error', {
         description: 'Unable to connect to server. Please try again.',
       });
@@ -67,29 +69,61 @@ export default function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <Label htmlFor="email">Email</Label>
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="space-y-2">
+        <Label htmlFor="email" className="text-sm font-medium">
+          Email address
+        </Label>
         <Input
           id="email"
           name="email"
           type="email"
-          placeholder="admin@example.com"
+          placeholder="you@example.com"
+          autoComplete="username"
+          className="h-11 rounded-xl bg-background/70 px-4"
           required
         />
       </div>
-      <div>
-        <Label htmlFor="password">Password</Label>
-        <Input
-          id="password"
-          name="password"
-          type="password"
-          placeholder="••••••••"
-          required
-        />
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <Label htmlFor="password" className="text-sm font-medium">
+            Password
+          </Label>
+        </div>
+        <div className="relative">
+          <Input
+            id="password"
+            name="password"
+            type={showPassword ? 'text' : 'password'}
+            placeholder="Enter your password"
+            autoComplete="current-password"
+            className="h-11 rounded-xl bg-background/70 px-4 pr-12"
+            required
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-pressed={showPassword}
+            onClick={() => setShowPassword((visible) => !visible)}
+            className="absolute right-1 top-1/2 size-9 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+          >
+            {showPassword ? (
+              <EyeOff aria-hidden="true" className="size-4" />
+            ) : (
+              <Eye aria-hidden="true" className="size-4" />
+            )}
+          </Button>
+        </div>
       </div>
-      <Button type="submit" className="w-full" disabled={isLoading}>
-        {isLoading ? 'Signing in...' : 'Sign In'}
+      <Button
+        type="submit"
+        className="h-11 w-full rounded-xl text-sm font-semibold shadow-md shadow-primary/15"
+        disabled={isLoading}
+      >
+        {isLoading ? 'Signing in...' : 'Continue to dashboard'}
+        {!isLoading && <ArrowRight aria-hidden="true" className="size-4" />}
       </Button>
     </form>
   );

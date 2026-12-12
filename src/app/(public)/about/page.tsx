@@ -30,7 +30,7 @@ const skills = [
 const experience = [
   {
     role: 'No experience yet',
-    company: 'WRC',
+    company: 'None',
     duration: 'Aug 2024 - Present',
     description:
       'Learning and exploring various technologies, frameworks, and tools to enhance my skills and knowledge in the field of computer engineering.',
@@ -62,7 +62,7 @@ export default function AboutPage() {
             Hey, I am Binayek, a computer engineering student from Nepal, with a strong passion for technology and innovation.
           </p>
           <p className="mt-4">
-            I'm always passionate about core computer science domains — including databases, networking, operating systems, and data structures & algorithms. Across different projects, I am contiuously learning and applying these concepts to build scalable, efficient, and robust systems. I enjoy exploring how different technologies work together to create seamless user experiences and solve real-world problems.
+            I'm passionate about core computer science domains including databases, networking, operating systems, and data structures & algorithms. Across different projects, I am contiuously learning and applying these concepts to build scalable, efficient, and robust systems. I enjoy exploring how different technologies work together to create seamless user experiences and solve real-world problems.
           </p>
           <p className="mt-4">
             I love to explore the latest tech trends, including AI and quantum computing, and I am exploring these technologies to understand their potential and implications for the future.

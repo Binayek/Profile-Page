@@ -1,9 +1,8 @@
 import prisma from '@/lib/db';
-import type { Prisma } from '@prisma/client';
 import bcrypt from 'bcryptjs';
  
 export const UserService = {
-  create: async (userData: Prisma.UserCreateInput) => {
+  create: async (userData: { email: string; password: string }) => {
     const { email, password } = userData;
 
     // Check if a user with the given email already exists
@@ -20,9 +19,9 @@ export const UserService = {
     const newUser = await prisma.user.create({
       data: {
         email,
-        password: hashedPassword,
+        passwordHash: hashedPassword,
       },
-      // Exclude the password from the returned object
+      // Exclude the password hash from the returned object
       select: {
         id: true,
         email: true,

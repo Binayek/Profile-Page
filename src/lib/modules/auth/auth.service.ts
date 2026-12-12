@@ -8,11 +8,11 @@ export const AuthService = {
   verifyUser: async (email: string, password: string) => {
     const user = await prisma.user.findUnique({ where: { email } });
 
-    if (!user || !(await bcrypt.compare(password, user.password))) {
+    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       return null; 
     }
 
-    const { password: _, ...userWithoutPassword } = user;
+    const { passwordHash: _, ...userWithoutPassword } = user;
     return userWithoutPassword;
   },
 
@@ -22,7 +22,7 @@ export const AuthService = {
       throw { message: 'User not found.', statusCode: 404 };
     }
 
-    const isPasswordMatch = await bcrypt.compare(data.oldPassword, user.password);
+    const isPasswordMatch = await bcrypt.compare(data.oldPassword, user.passwordHash);
     if (!isPasswordMatch) {
       throw { message: 'Incorrect old password.', statusCode: 401 };
     }
@@ -30,7 +30,7 @@ export const AuthService = {
     const hashedNewPassword = await bcrypt.hash(data.newPassword, 10);
     await prisma.user.update({
       where: { id: userId },
-      data: { password: hashedNewPassword },
+      data: { passwordHash: hashedNewPassword },
     });
 
     return { message: 'Password updated successfully.' };
