@@ -5,15 +5,53 @@ import bcrypt from 'bcryptjs';
 import { z } from 'zod'; 
 
 export const AuthService = {
+  //verifyUser: async (email: string, password: string) => {
+    //const user = await prisma.user.findUnique({ where: { email } });
+    //if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+      //return null; 
+    //}
+
+    //const { passwordHash: _, ...userWithoutPassword } = user;
+    //return userWithoutPassword;
+  //},
+
   verifyUser: async (email: string, password: string) => {
-    const user = await prisma.user.findUnique({ where: { email } });
-    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
-      return null; 
+  try {
+    console.log("AUTH: Starting verification");
+
+    const user = await prisma.user.findUnique({
+      where: { email },
+    });
+
+    console.log("AUTH: User found:", !!user);
+
+    if (!user) {
+      console.log("AUTH: User does not exist");
+      return null;
     }
 
+    console.log("AUTH: Password hash exists:", !!user.passwordHash);
+
+    const isValid = await bcrypt.compare(
+      password,
+      user.passwordHash
+    );
+
+    console.log("AUTH: Password valid:", isValid);
+
+    if (!isValid) return null;
+
     const { passwordHash: _, ...userWithoutPassword } = user;
+
+    console.log("AUTH: Verification successful");
+
     return userWithoutPassword;
-  },
+
+  } catch (error) {
+    console.error("AUTH: Verification error:", error);
+    throw error;
+  }
+},
 
   changePassword: async (userId: string, data: z.infer<typeof changePasswordSchema>) => {
     const user = await prisma.user.findUnique({ where: { id: userId } });
