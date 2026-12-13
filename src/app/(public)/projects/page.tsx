@@ -95,9 +95,14 @@ export default async function ProjectsPage({
             
             try {
               if (typeof project.technologies === 'string') {
-                techList = project.technologies.split(',').map(t => t.trim());
+                techList = project.technologies
+                  .split(/[,;]/)
+                  .map(t => t.trim())
+                  .filter(Boolean);
               } else if (Array.isArray(project.technologies)) {
-                techList = project.technologies;
+                techList = project.technologies
+                  .map(tech => String(tech).trim())
+                  .filter(Boolean);
               }
             } catch (error) {
               techList = [];
@@ -130,13 +135,15 @@ export default async function ProjectsPage({
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {techList.slice(0, 3).map((tech, index) => (
-                        <Badge key={index} variant="secondary">
+                        <Badge
+                          key={`${tech}-${index}`}
+                          variant="secondary"
+                          className="max-w-full truncate"
+                          title={tech}
+                        >
                           {tech}
                         </Badge>
                       ))}
-                      {techList.length > 3 && (
-                        <Badge variant="outline">+{techList.length - 3} more</Badge>
-                      )}
                     </div>
                   </CardContent>
                 </Link>

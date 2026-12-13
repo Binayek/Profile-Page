@@ -168,8 +168,15 @@ export default async function HomePage() {
             {projects.map((project: any) => {
               const techList =
                 typeof project.technologies === "string"
-                  ? project.technologies.split(",").map((t: string) => t.trim())
-                  : [];
+                  ? project.technologies
+                      .split(/[,;]/)
+                      .map((t: string) => t.trim())
+                      .filter(Boolean)
+                  : Array.isArray(project.technologies)
+                    ? project.technologies
+                        .map((tech: unknown) => String(tech).trim())
+                        .filter(Boolean)
+                    : [];
 
               return (
                 <Card key={project.id} className="group p-6 overflow-hidden">
@@ -197,7 +204,12 @@ export default async function HomePage() {
                         {techList
                           .slice(0, 3)
                           .map((tech: string, index: number) => (
-                            <Badge key={index} variant="secondary">
+                            <Badge
+                              key={`${tech}-${index}`}
+                              variant="secondary"
+                              className="max-w-full truncate"
+                              title={tech}
+                            >
                               {tech}
                             </Badge>
                           ))}
