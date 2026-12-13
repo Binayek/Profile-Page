@@ -88,7 +88,7 @@ export default async function SingleProjectPage({ params }: { params: Promise<{ 
 
   try {
     if (typeof project.features === 'string') {
-      features = project.features.split(',').map((f) => f.trim());
+      features = project.features.split(';').map((f) => f.trim());
     } else if (Array.isArray(project.features)) {
       features = project.features;
     }
@@ -98,7 +98,7 @@ export default async function SingleProjectPage({ params }: { params: Promise<{ 
 
   try {
     if (typeof project.technologies === 'string') {
-      technologies = project.technologies.split(',').map((t) => t.trim());
+      technologies = project.technologies.split(';').map((t) => t.trim());
     } else if (Array.isArray(project.technologies)) {
       technologies = project.technologies;
     }
