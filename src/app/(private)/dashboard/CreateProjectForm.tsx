@@ -89,9 +89,15 @@ export default function CreateProjectForm() {
             <FormItem>
               <FormLabel>Features</FormLabel>
               <FormControl>
-                <Textarea placeholder="Feature 1, Feature 2, Feature 3" rows={3} {...field} />
+                <Textarea
+                  placeholder={'## Student Features\n- Secure login\n- Submit complaints\n\n## Teacher Features\n- View assigned complaints'}
+                  rows={5}
+                  {...field}
+                />
               </FormControl>
-              <FormDescription>Separate features with commas</FormDescription>
+              <FormDescription>
+                Use headings and bullet points, or separate features with commas or semicolons.
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}

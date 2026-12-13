@@ -83,17 +83,57 @@ export default async function SingleProjectPage({ params }: { params: Promise<{ 
   }
 
   // Parse features and technologies safely
-  let features: string[] = [];
+  let featureSections: Array<{ title?: string; items: string[] }> = [];
   let technologies: string[] = [];
 
   try {
+    let featureLines: string[] = [];
+
     if (typeof project.features === 'string') {
-      features = project.features.split(';').map((f) => f.trim());
+      featureLines = project.features
+        .split(/\r?\n|;/)
+        .map((feature) => feature.trim())
+        .filter(Boolean);
+
+      if (featureLines.length === 1 && featureLines[0].includes(',')) {
+        featureLines = featureLines[0]
+          .split(',')
+          .map((feature) => feature.trim())
+          .filter(Boolean);
+      }
     } else if (Array.isArray(project.features)) {
-      features = project.features;
+      featureLines = project.features
+        .flatMap((feature) => String(feature).split(/\r?\n|;/))
+        .map((feature) => feature.trim())
+        .filter(Boolean);
+    }
+
+    let currentSection: { title?: string; items: string[] } = { items: [] };
+
+    for (const line of featureLines) {
+      const markdownHeading = line.match(/^#{1,6}\s*(.+)$/);
+      const boldHeading = line.match(/^\*\*(.+)\*\*:?\s*$/);
+      const title = markdownHeading?.[1] ?? boldHeading?.[1];
+
+      if (title) {
+        if (currentSection.title || currentSection.items.length > 0) {
+          featureSections.push(currentSection);
+        }
+        currentSection = { title: title.trim(), items: [] };
+        continue;
+      }
+
+      const item = line.replace(/^[-*]\s+/, '').replace(/^\d+[.)]\s+/, '').trim();
+      if (item) {
+        currentSection.items.push(item);
+      }
+    }
+
+    if (currentSection.title || currentSection.items.length > 0) {
+      featureSections.push(currentSection);
     }
   } catch (error) {
-    features = [];
+    featureSections = [];
   }
 
   try {
@@ -165,17 +205,34 @@ export default async function SingleProjectPage({ params }: { params: Promise<{ 
           </section>
         )}
 
-        {features.length > 0 && (
+        {featureSections.length > 0 && (
           <section className="mb-8">
             <h2 className="text-2xl font-semibold tracking-tight mb-4">Key Features</h2>
-            <ul className="space-y-3">
-              {features.map((feature, index) => (
-                <li key={index} className="flex items-start gap-3">
-                  <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
-                  <span className="text-muted-foreground">{feature}</span>
-                </li>
+            <div className="space-y-6">
+              {featureSections.map((section, sectionIndex) => (
+                <section key={`${section.title ?? 'features'}-${sectionIndex}`}>
+                  {section.title && (
+                    <h3 className="mb-3 border-b pb-2 text-lg font-semibold flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-blue-500 flex-shrink-0" />
+                      {section.title}
+                    </h3>
+                  )}
+                  {section.items.length > 0 && (
+                    <ul className="space-y-2">
+                      {section.items.map((feature, featureIndex) => (
+                        <li
+                          key={`${feature}-${featureIndex}`}
+                          className="flex items-start gap-3 text-muted-foreground"
+                        >
+                          <span className="mt-2 h-1.5 w-1.5 rounded-full bg-muted-foreground/70 flex-shrink-0" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
               ))}
-            </ul>
+            </div>
           </section>
         )}
 
