@@ -10,14 +10,14 @@ export default function LoginPage() {
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"
       />
       <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border bg-card shadow-2xl shadow-primary/5 md:grid-cols-[1.05fr_0.95fr]">
-        <section className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 p-10 text-white md:flex lg:p-14">
+        <section className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#3A2618] via-[#3A2618] to-[#A9744F] p-10 text-white dark:from-[#0B0F14] dark:via-[#0B0F14] dark:to-[#4361EE] md:flex lg:p-14">
           <div
             aria-hidden="true"
-            className="absolute -right-24 -top-24 size-80 rounded-full bg-indigo-400/20 blur-3xl"
+            className="absolute -right-24 -top-24 size-80 rounded-full bg-[#A9744F]/20 blur-3xl dark:bg-[#C0FF3E]/15"
           />
           <div
             aria-hidden="true"
-            className="absolute -bottom-28 -left-20 size-72 rounded-full bg-cyan-400/10 blur-3xl"
+            className="absolute -bottom-28 -left-20 size-72 rounded-full bg-[#FBF6EF]/10 blur-3xl dark:bg-[#4361EE]/20"
           />
           <div className="relative">
             <Link
@@ -30,9 +30,9 @@ export default function LoginPage() {
           </div>
           <div className="relative my-12">
             <span className="mb-6 inline-flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10">
-              <Sparkles aria-hidden="true" className="size-5 text-cyan-200" />
+              <Sparkles aria-hidden="true" className="size-5 text-[#FBF6EF] dark:text-[#C0FF3E]" />
             </span>
-            <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-cyan-200/80">
+            <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-[#FBF6EF]/80 dark:text-[#C0FF3E]/80">
               Admin workspace
             </p>
             <h1 className="max-w-md text-4xl font-semibold leading-tight tracking-tight lg:text-5xl">

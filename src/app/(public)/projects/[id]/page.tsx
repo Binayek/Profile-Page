@@ -213,7 +213,7 @@ export default async function SingleProjectPage({ params }: { params: Promise<{ 
                 <section key={`${section.title ?? 'features'}-${sectionIndex}`}>
                   {section.title && (
                     <h3 className="mb-3 border-b pb-2 text-lg font-semibold flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full bg-blue-500 flex-shrink-0" />
+                      <span className="h-2 w-2 rounded-full bg-primary flex-shrink-0" />
                       {section.title}
                     </h3>
                   )}

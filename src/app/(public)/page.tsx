@@ -112,7 +112,7 @@ export default async function HomePage() {
                 <Instagram className="h-5 w-5" />
               </Link>
             </Button>
-            <a href="mailto:binayekbanstola20o5@gmail.com" className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+            <a href="mailto:binayekbanstola20o5@gmail.com" className="p-2 hover:bg-accent rounded-lg transition-colors">
                 <Mail className="h-5 w-5" />
               </a>
           </div>
@@ -282,15 +282,15 @@ export default async function HomePage() {
 
       {/* CTA Section */}
       <section className="container px-4 py-8 md:px-20 md:py-20 mx-auto">
-        <Card className="bg-primary text-primary-foreground">
+        <Card className="bg-primary text-primary-foreground dark:bg-card dark:text-card-foreground">
           <CardContent className="flex flex-col items-center gap-4 py-12 text-center">
             <h2 className="text-3xl font-bold">Let's Work Together</h2>
-            <p className="max-w-[600px] text-primary-foreground/90">
+            <p className="max-w-[600px] text-primary-foreground/90 dark:text-muted-foreground">
               I'm always interested in hearing about new projects and
               opportunities.
             </p>
             <Button asChild size="lg">
-              <a href="mailto:binayekbanstola20o5@gmail.com" className="inline-flex items-center px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors">
+              <a href="mailto:binayekbanstola20o5@gmail.com" className="inline-flex items-center px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors">
                 Get In Touch <Mail className="ml-2 h-4 w-4" />
               </a>
             </Button>
