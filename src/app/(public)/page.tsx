@@ -17,6 +17,7 @@ import {
   Code2,
   Briefcase,
   BookOpen,
+  Database,
   Instagram,
 } from "lucide-react";
 
@@ -139,11 +140,19 @@ export default async function HomePage() {
 
             <Card>
               <CardHeader>
-                <BookOpen className="h-10 w-10 text-primary mb-2" />
-                <CardTitle>Databases, AI & Automation</CardTitle>
+                <Database className="h-10 w-10 text-primary mb-2" />
+                <CardTitle>Database Systems</CardTitle>
                 <CardDescription>
-                  Leveraging strong data foundations, intelligent systems, and
-                  automation to reduce complexity and drive business impact.
+                  Exploring database internals and storage engines, with a focus on LSM-tree based key-value stores.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader>
+                <BookOpen className="h-10 w-10 text-primary mb-2" />
+                <CardTitle>AI & Automation</CardTitle>
+                <CardDescription>
+                  Building intelligent systems and automated workflows that reduce repetitive work and drive business impact.
                 </CardDescription>
               </CardHeader>
             </Card>
