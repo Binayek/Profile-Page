@@ -6,14 +6,14 @@ import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const isDark = theme === "dark";
+  const isDark = resolvedTheme === "dark";
 
   return (
     <Button
@@ -27,7 +27,7 @@ export default function ThemeToggle() {
       }
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
-      {isDark ? (
+      {mounted && isDark ? (
         <Sun aria-hidden="true" className="h-4 w-4" />
       ) : (
         <Moon aria-hidden="true" className="h-4 w-4" />

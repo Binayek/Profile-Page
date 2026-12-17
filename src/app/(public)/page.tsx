@@ -188,7 +188,7 @@ export default async function HomePage() {
                     : [];
 
               return (
-                <Card key={project.id} className="group p-6 overflow-hidden">
+                <Card key={project.id} className="group min-w-0 p-6 overflow-hidden">
                   <Link href={`/projects/${project.id}`}>
                     {project.thumbnail && (
                       <div className="aspect-video  relative overflow-hidden">
@@ -209,14 +209,14 @@ export default async function HomePage() {
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex min-w-0 flex-wrap gap-2 overflow-hidden">
                         {techList
                           .slice(0, 3)
                           .map((tech: string, index: number) => (
                             <Badge
                               key={`${tech}-${index}`}
                               variant="secondary"
-                              className="max-w-full truncate"
+                              className="min-w-0 max-w-full truncate"
                               title={tech}
                             >
                               {tech}

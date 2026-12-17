@@ -109,7 +109,7 @@ export default async function ProjectsPage({
             }
 
             return (
-              <Card key={project.id} className="flex flex-col group">
+              <Card key={project.id} className="flex min-w-0 flex-col group overflow-hidden">
                 <Link href={`/projects/${project.id}`}>
                   <CardHeader className="cursor-pointer">
                     {project.thumbnail && (
@@ -125,20 +125,20 @@ export default async function ProjectsPage({
                   </CardHeader>
                 </Link>
 
-                <Link href={`/projects/${project.id}`} className="flex-grow">
-                  <CardContent className="cursor-pointer">
+                <Link href={`/projects/${project.id}`} className="min-w-0 flex-grow">
+                  <CardContent className="min-w-0 cursor-pointer">
                     <CardTitle className="mb-2 text-xl group-hover:text-primary transition-colors">
                       {project.title}
                     </CardTitle>
                     <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
                       {project.description}
                     </p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex min-w-0 flex-wrap gap-2 overflow-hidden">
                       {techList.slice(0, 3).map((tech, index) => (
                         <Badge
                           key={`${tech}-${index}`}
                           variant="secondary"
-                          className="max-w-full truncate"
+                          className="min-w-0 max-w-full truncate"
                           title={tech}
                         >
                           {tech}

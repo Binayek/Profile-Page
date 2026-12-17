@@ -24,7 +24,10 @@ export default function Navbar() {
       <div className="container flex h-14 items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
-          <span className="font-bold text-lg">Binayek Banstola</span>
+          <span className="font-bold text-lg">
+            <span className="hidden sm:inline">Binayek </span>
+            Banstola
+          </span>
         </Link>
 
         {/* Desktop Navigation */}

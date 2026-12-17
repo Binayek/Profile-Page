@@ -4,7 +4,7 @@ A modern, full-stack portfolio website built with **Next.js**, featuring a dynam
 
 ## 🔗 Live Links
 
-- **Frontend:** 
+- **Frontend:**  https://www.binayek.com.np/
 
 ## ✨ Features
 
@@ -54,7 +54,7 @@ A modern, full-stack portfolio website built with **Next.js**, featuring a dynam
 
 ### Deployment
 - Platform: Vercel  
-- Database: Neon PostgreSQL  
+- Database: Supabase PostgreSQL
 
 ## 📦 Installation & Setup
 
