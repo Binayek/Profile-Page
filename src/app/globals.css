@@ -215,12 +215,26 @@ pre code > span::before {
 
   .cv-sheet {
     max-width: none !important;
-    padding: 14mm !important;
+    padding: 10mm 12mm !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: white !important;
     color: #0f172a !important;
     box-shadow: none !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .cv-sheet > * + * {
+    margin-block-start: 1rem !important;
+  }
+
+  .cv-sheet > .grid {
+    gap: 1rem !important;
+  }
+
+  .cv-section > h2 {
+    margin-bottom: 0.5rem !important;
   }
 
   .cv-section {
