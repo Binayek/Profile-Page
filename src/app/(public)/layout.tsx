@@ -10,7 +10,7 @@ export default function PublicLayout({
 }>) {
   return (
     <ThemeProvider>
-      <div className="flex min-h-screen w-[95%] mx-auto flex-col">
+      <div className="public-site flex min-h-screen w-[95%] mx-auto flex-col">
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />

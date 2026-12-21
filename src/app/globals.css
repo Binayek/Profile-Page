@@ -187,7 +187,7 @@ pre code > span::before {
 @media print {
   @page {
     size: A4;
-    margin: 14mm;
+    margin: 0;
   }
 
   body:has(.cv-page) {
@@ -215,7 +215,7 @@ pre code > span::before {
 
   .cv-sheet {
     max-width: none !important;
-    padding: 0 !important;
+    padding: 14mm !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: white !important;
