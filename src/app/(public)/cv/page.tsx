@@ -38,11 +38,15 @@ const education = [
 ];
 
 const skills = [
-  "C++",
-  "Web Development (HTML, CSS, JavaScript, React, Next.js)",
-  "Problem-solving",
-  "Communication",
-  "Teamwork",
+  { category: "Programming", technologies: "C++, Python, JavaScript" },
+  { category: "Frontend", technologies: "React, Next.js, HTML, CSS" },
+  { category: "Backend", technologies: "Node.js, Express.js" },
+  { category: "Databases", technologies: "PostgreSQL" },
+  { category: "Tools", technologies: "Git, GitHub, Vercel" },
+  {
+    category: "AI/ML",
+    technologies: "AI fundamentals, Deep Learning (currently studying)",
+  },
 ];
 
 const achievements = [
@@ -169,12 +173,15 @@ export default function CVPage() {
           </div>
         </CVSection>
 
-        <CVSection title="Skills">
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {skills.map((skill) => (
-              <li key={skill} className="flex gap-2 text-slate-700">
-                <span aria-hidden="true" className="text-red-700">•</span>
-                {skill}
+         <CVSection title="Skills">
+          <ul className="space-y-2">
+            {skills.map(({ category, technologies }) => (
+              <li
+                key={category}
+                className="grid gap-1 text-slate-700 sm:grid-cols-[8rem_1fr] sm:gap-4"
+              >
+                <span className="font-semibold">{category}</span>
+                <span>{technologies}</span>
               </li>
             ))}
           </ul>
