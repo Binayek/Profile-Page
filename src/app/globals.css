@@ -215,30 +215,76 @@ pre code > span::before {
 
   .cv-sheet {
     max-width: none !important;
-    padding: 5mm 12mm !important;
+    padding: 1in !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: white !important;
     color: #0f172a !important;
     box-shadow: none !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+    word-break: normal !important;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
 
+  .cv-sheet > * {
+    margin-block-end: 0 !important;
+  }
+
   .cv-sheet > * + * {
-    margin-block-start: 1rem !important;
+    margin-block-start: 1.5rem !important;
   }
 
   .cv-sheet > .grid {
-    gap: 1rem !important;
+    display: block !important;
+  }
+
+  .cv-sheet > .grid > .cv-section + .cv-section {
+    margin-block-start: 1rem !important;
+  }
+
+  .cv-sheet .gap-6 {
+    gap: 1.5rem !important;
+  }
+
+  .cv-sheet .gap-y-2 {
+    row-gap: 0.5rem !important;
+  }
+
+  .cv-sheet .text-sm {
+    font-size: 10pt !important;
+  }
+
+  .cv-sheet .text-lg {
+    font-size: 12pt !important;
+  }
+
+  .cv-sheet h1 {
+    font-size: 24pt !important;
+    line-height: 1.15 !important;
+  }
+
+  .cv-sheet h2 {
+    font-size: 12pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .cv-sheet h3 {
+    font-size: 10pt !important;
   }
 
   .cv-section > h2 {
-    margin-bottom: 0.5rem !important;
+    margin-bottom: 1rem !important;
+    break-after: avoid-page;
   }
 
   .cv-section {
-    break-inside: avoid;
+    break-inside: auto;
+  }
+
+  .cv-project {
+    break-inside: avoid-page;
   }
 
   .cv-sheet a {

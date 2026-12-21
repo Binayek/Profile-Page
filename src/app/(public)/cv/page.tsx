@@ -49,6 +49,27 @@ const skills = [
   },
 ];
 
+const projects = [
+  {
+    title: "Hello College: Academic Grievance and Feedback Management System",
+    details: [
+      "Full-stack application development.",
+      "React, Node.js, Express.js and PostgreSQL.",
+      "JWT-based authentication and role-based access control.",
+      "Backend API development and database design.",
+    ],
+  },
+  {
+    title: "Personal Portfolio & Blog CMS",
+    details: [
+      "Next.js full-stack application.",
+      "Authentication and protected admin dashboard.",
+      "Blog and project management.",
+      "Database integration and deployment.",
+    ],
+  },
+];
+
 const achievements = [
   "Runner-up, college-level Hult Prize (2024), with an idea based on natural dye.",
   "National and Provincial Champion, high school-level engineering quiz (2023).",
@@ -78,7 +99,8 @@ export default function CVPage() {
     <div className="cv-page container mx-auto max-w-5xl px-4 py-10 md:py-16">
       <div className="cv-actions mb-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
         <p className="text-sm text-muted-foreground">
-          This opens your print dialog. Choose “Save as PDF” to download a copy.
+          Choose “Save as PDF” and turn off “Headers and footers” for a clean
+          copy.
         </p>
         <CVPrintButton />
       </div>
@@ -185,6 +207,24 @@ export default function CVPage() {
               </li>
             ))}
           </ul>
+        </CVSection>
+
+        <CVSection title="Projects">
+          <div className="space-y-4">
+            {projects.map(({ title, details }) => (
+              <div key={title} className="cv-project">
+                <h3 className="font-semibold text-slate-900">{title}</h3>
+                <ul className="mt-2 space-y-1 text-slate-700">
+                  {details.map((detail) => (
+                    <li key={detail} className="flex gap-2">
+                      <span aria-hidden="true" className="text-red-700">•</span>
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </CVSection>
 
         <CVSection title="Achievements">
