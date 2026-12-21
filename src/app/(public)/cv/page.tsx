@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Github, Globe, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import CVPrintButton from "@/components/shared/CVPrintButton";
 
 export const metadata: Metadata = {
@@ -132,6 +132,15 @@ export default function CVPage() {
               >
                 <Linkedin aria-hidden="true" className="h-4 w-4 text-red-700" />
                 LinkedIn
+              </Link>
+              <Link
+                className="inline-flex items-center gap-2 hover:text-red-700"
+                href="https://www.binayek.com.np/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Globe aria-hidden="true" className="h-4 w-4 text-red-700" />
+                www.binayek.com.np
               </Link>
             </div>
             <p className="mt-5 leading-relaxed text-slate-700">
