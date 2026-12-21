@@ -215,7 +215,7 @@ pre code > span::before {
 
   .cv-sheet {
     max-width: none !important;
-    padding: 10mm 12mm !important;
+    padding: 5mm 12mm !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: white !important;
